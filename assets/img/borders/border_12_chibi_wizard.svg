@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="cz_g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="42%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <filter id="cz_glow" x="-22%" y="-22%" width="144%" height="144%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#cz_glow)">
+    <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="10s" repeatCount="indefinite"/>
+    <circle cx="100" cy="100" r="83" fill="none" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="16 20" opacity="0.85"/>
+    <polygon points="184,100 187,104 191,104 188,107 189,111 184,109 179,111 180,107 177,104 181,104" fill="#FDE047"/>
+    <polygon points="16,100 19,104 23,104 20,107 21,111 16,109 11,111 12,107 9,104 13,104" fill="#FDE047"/>
+  </g>
+  <circle cx="100" cy="100" r="72.5" fill="none" stroke="url(#cz_g1)" stroke-width="6.5" filter="url(#cz_glow)"/>
+  <circle cx="100" cy="100" r="72.5" fill="none" stroke="#FEF9C3" stroke-width="1.2" opacity="0.85"/>
+  <g filter="url(#cz_glow)">
+    <animateTransform attributeName="transform" type="translate" values="42 158;42 152;42 158" dur="2.5s" repeatCount="indefinite"/>
+    <circle cx="0" cy="0" r="9.5" fill="#FDE047"/>
+    <circle cx="3.5" cy="-2" r="7.5" fill="#312E81"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.6;0 0" dur="2.7s" repeatCount="indefinite"/>
+    <ellipse cx="100" cy="39" rx="14.5" ry="10" fill="#FFF1E6" stroke="#312E81" stroke-width="1.5"/>
+    <path d="M84 37 Q88 46 80 48 L88 42 Z" fill="#818CF8"/>
+    <path d="M116 37 Q112 46 120 48 L112 42 Z" fill="#818CF8"/>
+    <ellipse cx="94" cy="39" rx="2.4" ry="2.9" fill="#4C1D95">
+      <animate attributeName="ry" values="2.9;2.9;0.3;2.9;2.9" keyTimes="0;0.46;0.5;0.54;1" dur="4.2s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="106" cy="39" rx="2.4" ry="2.9" fill="#4C1D95">
+      <animate attributeName="ry" values="2.9;2.9;0.3;2.9;2.9" keyTimes="0;0.46;0.5;0.54;1" dur="4.2s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="94.7" cy="37.8" r="1" fill="#FDE047"/>
+    <circle cx="106.7" cy="37.8" r="1" fill="#FDE047"/>
+    <path d="M97.5 43 Q100 45.2 102.5 43" fill="none" stroke="#4C1D95" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M68 33 Q100 40 132 33 Q100 22 68 33 Z" fill="#312E81" stroke="#FDE047" stroke-width="1.8"/>
+    <path d="M81 30 L98 4 L120 30 Z" fill="#4C1D95" stroke="#FDE047" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M83 28 Q100 32 117 28" fill="none" stroke="#FDE047" stroke-width="3.2" stroke-linecap="round"/>
+    <polygon points="100,14 102.5,19 108,19.5 104,23 105,28 100,25.5 95,28 96,23 92,19.5 97.5,19" fill="#FEF08A"/>
+  </g>
+</svg>

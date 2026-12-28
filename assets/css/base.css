@@ -1,0 +1,565 @@
+/* ==========================================================================
+   KULIAH.LOG — 10 Curated 4K/HiDPI Themes & Structural Design Tokens
+   ========================================================================== */
+
+:root,
+html[data-theme="light"],
+html[data-theme="paper-volt"] {
+    --bg-main: #F6F3EB;
+    --bg-grid: rgba(21, 23, 30, 0.075);
+    --bg-surface: #FFFFFF;
+    --bg-surface-2: #FCFAF4;
+    --bg-sidebar: #FFFDF7;
+    --bg-topbar: rgba(255, 253, 247, 0.88);
+    --bg-muted: #EAE5D9;
+    --bg-overlay: rgba(15, 17, 22, 0.68);
+    --text-main: #111318;
+    --text-muted: #4F5666;
+    --border-color: #15171E;
+    --border-subtle: rgba(21, 23, 30, 0.14);
+    --shadow-color: #15171E;
+    --shadow-card-color: #15171E;
+    --focus-ring: #2563EB;
+    --accent-primary: #FFE500;
+    --accent-primary-hover: #F2D900;
+    --accent-secondary: #0EA5E9;
+    --accent-soft: rgba(255, 229, 0, 0.24);
+    --text-on-accent: #111318;
+    --status-success: #4ADE80;
+    --status-danger: #FF6B6B;
+    --status-warning: #FDBA74;
+    --status-info: #7DD3FC;
+    --text-on-status: #111318;
+    --scrollbar-track: #EAE5D9;
+    --scrollbar-thumb: #15171E;
+    --rim-highlight: rgba(255, 255, 255, 0.85);
+    --glow-accent: 0 0 0 rgba(0, 0, 0, 0);
+    /* Jika logo.png belum transparan, ubah --logo-bg menjadi #FFFFFF */
+    --logo-bg: transparent;
+}
+
+html[data-theme="ocean-press"] {
+    --bg-main: #F0F5FB;
+    --bg-grid: rgba(15, 36, 66, 0.068);
+    --bg-surface: #FFFFFF;
+    --bg-surface-2: #F6F9FE;
+    --bg-sidebar: #F8FBFF;
+    --bg-topbar: rgba(248, 251, 255, 0.88);
+    --bg-muted: #E1EAF6;
+    --bg-overlay: rgba(10, 22, 42, 0.68);
+    --text-main: #0D1B2E;
+    --text-muted: #445772;
+    --border-color: #0F2442;
+    --border-subtle: rgba(15, 36, 66, 0.14);
+    --shadow-color: #0F2442;
+    --shadow-card-color: #0F2442;
+    --focus-ring: #0369A1;
+    --accent-primary: #0369A1;
+    --accent-primary-hover: #075985;
+    --accent-secondary: #06B6D4;
+    --accent-soft: rgba(3, 105, 161, 0.13);
+    --text-on-accent: #FFFFFF;
+    --status-success: #34D399;
+    --status-danger: #FB7185;
+    --status-warning: #FBBF24;
+    --status-info: #38BDF8;
+    --text-on-status: #0D1B2E;
+    --scrollbar-track: #E1EAF6;
+    --scrollbar-thumb: #0F2442;
+    --rim-highlight: rgba(255, 255, 255, 0.9);
+    --glow-accent: 0 0 0 rgba(0, 0, 0, 0);
+    /* Jika logo.png belum transparan, ubah --logo-bg menjadi #FFFFFF */
+    --logo-bg: transparent;
+}
+
+html[data-theme="matcha-studio"] {
+    --bg-main: #F0F6F0;
+    --bg-grid: rgba(20, 48, 32, 0.068);
+    --bg-surface: #FFFFFF;
+    --bg-surface-2: #F6FAF6;
+    --bg-sidebar: #F7FBF6;
+    --bg-topbar: rgba(247, 251, 246, 0.88);
+    --bg-muted: #DDEADF;
+    --bg-overlay: rgba(12, 30, 20, 0.68);
+    --text-main: #102116;
+    --text-muted: #3F5949;
+    --border-color: #143020;
+    --border-subtle: rgba(20, 48, 32, 0.14);
+    --shadow-color: #143020;
+    --shadow-card-color: #143020;
+    --focus-ring: #15803D;
+    --accent-primary: #4ADE80;
+    --accent-primary-hover: #22C55E;
+    --accent-secondary: #0D9488;
+    --accent-soft: rgba(74, 222, 128, 0.2);
+    --text-on-accent: #0B1F13;
+    --status-success: #4ADE80;
+    --status-danger: #F87171;
+    --status-warning: #FBBF24;
+    --status-info: #5EEAD4;
+    --text-on-status: #0B1F13;
+    --scrollbar-track: #DDEADF;
+    --scrollbar-thumb: #143020;
+    --rim-highlight: rgba(255, 255, 255, 0.9);
+    --glow-accent: 0 0 0 rgba(0, 0, 0, 0);
+    /* Jika logo.png belum transparan, ubah --logo-bg menjadi #FFFFFF */
+    --logo-bg: transparent;
+}
+
+html[data-theme="coral-atelier"] {
+    --bg-main: #FCF4F0;
+    --bg-grid: rgba(42, 23, 19, 0.068);
+    --bg-surface: #FFFFFF;
+    --bg-surface-2: #FFF8F5;
+    --bg-sidebar: #FFF9F6;
+    --bg-topbar: rgba(255, 249, 246, 0.88);
+    --bg-muted: #F2E1DA;
+    --bg-overlay: rgba(28, 14, 12, 0.68);
+    --text-main: #1F1311;
+    --text-muted: #614843;
+    --border-color: #2A1713;
+    --border-subtle: rgba(42, 23, 19, 0.14);
+    --shadow-color: #2A1713;
+    --shadow-card-color: #2A1713;
+    --focus-ring: #EA580C;
+    --accent-primary: #FF7A59;
+    --accent-primary-hover: #F26542;
+    --accent-secondary: #F59E0B;
+    --accent-soft: rgba(255, 122, 89, 0.18);
+    --text-on-accent: #1A0D0A;
+    --status-success: #4ADE80;
+    --status-danger: #FF6B6B;
+    --status-warning: #FCD34D;
+    --status-info: #7DD3FC;
+    --text-on-status: #1A0D0A;
+    --scrollbar-track: #F2E1DA;
+    --scrollbar-thumb: #2A1713;
+    --rim-highlight: rgba(255, 255, 255, 0.9);
+    --glow-accent: 0 0 0 rgba(0, 0, 0, 0);
+    /* Jika logo.png belum transparan, ubah --logo-bg menjadi #FFFFFF */
+    --logo-bg: transparent;
+}
+
+html[data-theme="iris-editorial"] {
+    --bg-main: #F4F2FC;
+    --bg-grid: rgba(33, 25, 66, 0.068);
+    --bg-surface: #FFFFFF;
+    --bg-surface-2: #F8F7FE;
+    --bg-sidebar: #FAF8FF;
+    --bg-topbar: rgba(250, 248, 255, 0.88);
+    --bg-muted: #E6E0F6;
+    --bg-overlay: rgba(20, 14, 42, 0.68);
+    --text-main: #16112B;
+    --text-muted: #534B6E;
+    --border-color: #211942;
+    --border-subtle: rgba(33, 25, 66, 0.14);
+    --shadow-color: #211942;
+    --shadow-card-color: #211942;
+    --focus-ring: #4F46E5;
+    --accent-primary: #4F46E5;
+    --accent-primary-hover: #4338CA;
+    --accent-secondary: #EC4899;
+    --accent-soft: rgba(79, 70, 229, 0.13);
+    --text-on-accent: #FFFFFF;
+    --status-success: #34D399;
+    --status-danger: #FB7185;
+    --status-warning: #FBBF24;
+    --status-info: #38BDF8;
+    --text-on-status: #16112B;
+    --scrollbar-track: #E6E0F6;
+    --scrollbar-thumb: #211942;
+    --rim-highlight: rgba(255, 255, 255, 0.9);
+    --glow-accent: 0 0 0 rgba(0, 0, 0, 0);
+    /* Jika logo.png belum transparan, ubah --logo-bg menjadi #FFFFFF */
+    --logo-bg: transparent;
+}
+
+html[data-theme="dark"],
+html[data-theme="obsidian-volt"] {
+    --bg-main: #0B0C10;
+    --bg-grid: rgba(255, 255, 255, 0.048);
+    --bg-surface: #14161E;
+    --bg-surface-2: #1A1D27;
+    --bg-sidebar: #0F1117;
+    --bg-topbar: rgba(15, 17, 23, 0.84);
+    --bg-muted: #212531;
+    --bg-overlay: rgba(0, 0, 0, 0.80);
+    --text-main: #F4F5F8;
+    --text-muted: #A2A9BC;
+    --border-color: #454D63;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --shadow-color: #FFE500;
+    --shadow-card-color: #020203;
+    --focus-ring: #FFE500;
+    --accent-primary: #FFE500;
+    --accent-primary-hover: #FACC15;
+    --accent-secondary: #38BDF8;
+    --accent-soft: rgba(255, 229, 0, 0.14);
+    --text-on-accent: #0B0C10;
+    --status-success: #4ADE80;
+    --status-danger: #F87171;
+    --status-warning: #FBBF24;
+    --status-info: #38BDF8;
+    --text-on-status: #0B0C10;
+    --scrollbar-track: #14161E;
+    --scrollbar-thumb: #4A526A;
+    --rim-highlight: rgba(255, 255, 255, 0.06);
+    --glow-accent: 0 8px 26px -10px rgba(255, 229, 0, 0.35);
+    /* Jika logo.png belum transparan, ubah --logo-bg menjadi #FFFFFF */
+    --logo-bg: transparent;
+}
+
+html[data-theme="midnight-cyan"] {
+    --bg-main: #060D18;
+    --bg-grid: rgba(56, 189, 248, 0.06);
+    --bg-surface: #0E1A2C;
+    --bg-surface-2: #132238;
+    --bg-sidebar: #091322;
+    --bg-topbar: rgba(9, 19, 34, 0.84);
+    --bg-muted: #182A44;
+    --bg-overlay: rgba(2, 6, 14, 0.82);
+    --text-main: #EFF6FC;
+    --text-muted: #92A9C9;
+    --border-color: #2D4C75;
+    --border-subtle: rgba(56, 189, 248, 0.14);
+    --shadow-color: #22D3EE;
+    --shadow-card-color: #02050A;
+    --focus-ring: #22D3EE;
+    --accent-primary: #22D3EE;
+    --accent-primary-hover: #06B6D4;
+    --accent-secondary: #14B8A6;
+    --accent-soft: rgba(34, 211, 238, 0.15);
+    --text-on-accent: #04131E;
+    --status-success: #34D399;
+    --status-danger: #FB7185;
+    --status-warning: #FBBF24;
+    --status-info: #38BDF8;
+    --text-on-status: #04131E;
+    --scrollbar-track: #0E1A2C;
+    --scrollbar-thumb: #2D4C75;
+    --rim-highlight: rgba(186, 230, 253, 0.07);
+    --glow-accent: 0 8px 28px -10px rgba(34, 211, 238, 0.42);
+    /* Jika logo.png belum transparan, ubah --logo-bg menjadi #FFFFFF */
+    --logo-bg: transparent;
+}
+
+html[data-theme="emerald-night"] {
+    --bg-main: #07110D;
+    --bg-grid: rgba(52, 211, 153, 0.055);
+    --bg-surface: #0E1F19;
+    --bg-surface-2: #132921;
+    --bg-sidebar: #0A1612;
+    --bg-topbar: rgba(10, 22, 18, 0.84);
+    --bg-muted: #183128;
+    --bg-overlay: rgba(2, 8, 6, 0.82);
+    --text-main: #ECFDF5;
+    --text-muted: #8DB6A7;
+    --border-color: #285746;
+    --border-subtle: rgba(52, 211, 153, 0.14);
+    --shadow-color: #34D399;
+    --shadow-card-color: #020605;
+    --focus-ring: #34D399;
+    --accent-primary: #34D399;
+    --accent-primary-hover: #10B981;
+    --accent-secondary: #2DD4BF;
+    --accent-soft: rgba(52, 211, 153, 0.15);
+    --text-on-accent: #041A12;
+    --status-success: #4ADE80;
+    --status-danger: #FB7185;
+    --status-warning: #FBBF24;
+    --status-info: #38BDF8;
+    --text-on-status: #041A12;
+    --scrollbar-track: #0E1F19;
+    --scrollbar-thumb: #285746;
+    --rim-highlight: rgba(167, 243, 208, 0.07);
+    --glow-accent: 0 8px 26px -10px rgba(52, 211, 153, 0.38);
+    /* Jika logo.png belum transparan, ubah --logo-bg menjadi #FFFFFF */
+    --logo-bg: transparent;
+}
+
+html[data-theme="aurora-violet"] {
+    --bg-main: #0C0917;
+    --bg-grid: rgba(167, 139, 250, 0.06);
+    --bg-surface: #161126;
+    --bg-surface-2: #1D1633;
+    --bg-sidebar: #100C1E;
+    --bg-topbar: rgba(16, 12, 30, 0.84);
+    --bg-muted: #251D3D;
+    --bg-overlay: rgba(5, 3, 12, 0.82);
+    --text-main: #F5F3FF;
+    --text-muted: #A99CCC;
+    --border-color: #453670;
+    --border-subtle: rgba(167, 139, 250, 0.16);
+    --shadow-color: #A78BFA;
+    --shadow-card-color: #040208;
+    --focus-ring: #A78BFA;
+    --accent-primary: #A78BFA;
+    --accent-primary-hover: #8B5CF6;
+    --accent-secondary: #F472B6;
+    --accent-soft: rgba(167, 139, 250, 0.16);
+    --text-on-accent: #110924;
+    --status-success: #34D399;
+    --status-danger: #FB7185;
+    --status-warning: #FBBF24;
+    --status-info: #7DD3FC;
+    --text-on-status: #110924;
+    --scrollbar-track: #161126;
+    --scrollbar-thumb: #453670;
+    --rim-highlight: rgba(221, 214, 254, 0.07);
+    --glow-accent: 0 8px 28px -10px rgba(167, 139, 250, 0.42);
+    /* Jika logo.png belum transparan, ubah --logo-bg menjadi #FFFFFF */
+    --logo-bg: transparent;
+}
+
+html[data-theme="crimson-slate"] {
+    --bg-main: #110B0D;
+    --bg-grid: rgba(251, 113, 133, 0.055);
+    --bg-surface: #1C1216;
+    --bg-surface-2: #24181D;
+    --bg-sidebar: #160E11;
+    --bg-topbar: rgba(22, 14, 17, 0.84);
+    --bg-muted: #2D1E24;
+    --bg-overlay: rgba(8, 3, 5, 0.82);
+    --text-main: #FFF1F2;
+    --text-muted: #BC9CA4;
+    --border-color: #59333E;
+    --border-subtle: rgba(251, 113, 133, 0.16);
+    --shadow-color: #FB7185;
+    --shadow-card-color: #060203;
+    --focus-ring: #FB7185;
+    --accent-primary: #FB7185;
+    --accent-primary-hover: #F43F5E;
+    --accent-secondary: #FBBF24;
+    --accent-soft: rgba(251, 113, 133, 0.16);
+    --text-on-accent: #1E080D;
+    --status-success: #4ADE80;
+    --status-danger: #F87171;
+    --status-warning: #FBBF24;
+    --status-info: #7DD3FC;
+    --text-on-status: #1E080D;
+    --scrollbar-track: #1C1216;
+    --scrollbar-thumb: #59333E;
+    --rim-highlight: rgba(254, 205, 211, 0.07);
+    --glow-accent: 0 8px 26px -10px rgba(251, 113, 133, 0.38);
+    /* Jika logo.png belum transparan, ubah --logo-bg menjadi #FFFFFF */
+    --logo-bg: transparent;
+}
+
+/* Structural, Elevation, Typography & Layout Tokens */
+:root {
+    --border-width: 2px;
+    --border-width-thick: 2.5px;
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-pill: 999px;
+
+    --shadow-sm: 3px 3px 0 var(--shadow-color);
+    --shadow-md: 4px 4px 0 var(--shadow-card-color);
+    --shadow-lg: 7px 7px 0 var(--shadow-card-color);
+    --shadow-elevated: 0 18px 40px -18px rgba(0, 0, 0, 0.28);
+
+    --sidebar-width: 268px;
+    --sidebar-collapsed-width: 82px;
+    --topbar-height: 70px;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+
+    --font-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --transition-fast: 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-smooth: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Refined 4K Dark Mode Elevation */
+html[data-mode="dark"] {
+    --shadow-sm: 2px 2px 0 var(--shadow-card-color), inset 0 1px 0 var(--rim-highlight);
+    --shadow-md: 4px 4px 0 var(--shadow-card-color), inset 0 1px 0 var(--rim-highlight);
+    --shadow-lg: 8px 8px 0 var(--shadow-card-color), 0 22px 48px -20px rgba(0, 0, 0, 0.78), inset 0 1px 0 var(--rim-highlight);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 15px;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 1025px) {
+    html {
+        font-size: 13.2px;
+    }
+    :root {
+        --sidebar-width: 224px;
+        --sidebar-collapsed-width: 68px;
+        --topbar-height: 56px;
+        --space-5: 1.2rem;
+        --space-6: 1.5rem;
+    }
+}
+
+@media (min-width: 1680px) {
+    html {
+        font-size: 14px;
+    }
+    :root {
+        --sidebar-width: 238px;
+        --topbar-height: 60px;
+    }
+}
+
+@media (min-width: 2200px) {
+    html {
+        font-size: 15px;
+    }
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-main);
+    background-image:
+        radial-gradient(var(--bg-grid) 1.25px, transparent 1.25px),
+        radial-gradient(ellipse 80% 50% at 85% -10%, var(--accent-soft), transparent 60%);
+    background-size: 24px 24px, 100% 100%;
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100dvh;
+    line-height: 1.5;
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    font-variant-numeric: tabular-nums;
+    transition: background-color var(--transition-smooth), color var(--transition-fast);
+}
+
+::selection {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+}
+
+::placeholder {
+    color: var(--text-muted);
+    opacity: 0.85;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 2px solid var(--scrollbar-track);
+    border-radius: var(--radius-pill);
+}
+
+:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+code,
+pre,
+.mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Main Workspace Container — Fills Full Viewport Height so Footer Stays Below */
+.nb-main-wrapper {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1560px;
+    min-height: calc(100vh - var(--topbar-height));
+    min-height: calc(100dvh - var(--topbar-height));
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-4) var(--space-5);
+}
+
+@media (min-width: 1920px) {
+    .nb-main-wrapper {
+        max-width: 1680px;
+        padding: var(--space-6) 2.5rem 2.75rem;
+    }
+}
+
+@media (min-width: 2560px) {
+    .nb-main-wrapper {
+        max-width: 1920px;
+    }
+}
+
+.nb-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.nb-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.nb-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+@media (max-width: 1180px) {
+    .nb-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .nb-grid-2,
+    .nb-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nb-main-wrapper {
+        padding: var(--space-4) var(--space-3) var(--space-5);
+    }
+}

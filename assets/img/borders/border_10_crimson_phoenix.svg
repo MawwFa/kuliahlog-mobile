@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="cp_g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="40%" stop-color="#FB7185"/>
+      <stop offset="75%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+    <linearGradient id="cp_wing" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BE123C"/>
+      <stop offset="55%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+    <filter id="cp_glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="100" cy="100" r="82" fill="none" stroke="url(#cp_g1)" stroke-width="3" stroke-dasharray="36 16 14 16" stroke-linecap="round" filter="url(#cp_glow)">
+    <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="5.8s" repeatCount="indefinite"/>
+  </circle>
+  <g filter="url(#cp_glow)">
+    <animateTransform attributeName="transform" type="rotate" values="-4 34 112;7 34 112;-4 34 112" dur="2.1s" repeatCount="indefinite"/>
+    <path d="M32 126 C10 108 6 78 20 58 C24 72 28 76 34 80 C24 88 22 98 30 108 C22 112 24 120 32 126 Z" fill="url(#cp_wing)" stroke="#FEF08A" stroke-width="1.2"/>
+  </g>
+  <g filter="url(#cp_glow)">
+    <animateTransform attributeName="transform" type="rotate" values="4 166 112;-7 166 112;4 166 112" dur="2.1s" repeatCount="indefinite"/>
+    <path d="M168 126 C190 108 194 78 180 58 C176 72 172 76 166 80 C176 88 178 98 170 108 C178 112 176 120 168 126 Z" fill="url(#cp_wing)" stroke="#FEF08A" stroke-width="1.2"/>
+  </g>
+  <circle cx="100" cy="100" r="72.5" fill="none" stroke="url(#cp_g1)" stroke-width="7" filter="url(#cp_glow)"/>
+  <circle cx="100" cy="100" r="72.5" fill="none" stroke="#FEF9C3" stroke-width="1.4" opacity="0.9"/>
+  <g fill="#FEF08A" filter="url(#cp_glow)">
+    <circle cx="48" cy="164" r="2.6"><animate attributeName="cy" values="176;140;176" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="154" cy="160" r="2.4"><animate attributeName="cy" values="176;138;176" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="2.6s" repeatCount="indefinite"/></circle>
+  </g>
+  <g filter="url(#cp_glow)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.6;0 0" dur="2s" repeatCount="indefinite"/>
+    <path d="M90 22 L80 6 L95 16 L100 3 L105 16 L120 6 L110 22 Z" fill="url(#cp_wing)" stroke="#FEF9C3" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="30" rx="17" ry="12.5" fill="#BE123C" stroke="#FDE047" stroke-width="2"/>
+    <polygon points="88,28 96,30 94,33 88,31" fill="#FEF08A"/>
+    <polygon points="112,28 104,30 106,33 112,31" fill="#FEF08A"/>
+    <polygon points="95,33 105,33 100,42" fill="#FACC15" stroke="#7F1D1D" stroke-width="1"/>
+  </g>
+  <path d="M88 171 Q100 192 112 171 L100 176 Z" fill="url(#cp_wing)" stroke="#FEF08A" stroke-width="1.4" filter="url(#cp_glow)"/>
+</svg>

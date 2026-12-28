@@ -1,0 +1,267 @@
+/* ==========================================================================
+   KULIAH.LOG v4.0 — Animated Discord-Style Banner Borders (1 Tema = 1 Tema)
+   ========================================================================== */
+
+@property --nb-bb-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.nb-banner-frame {
+    position: relative;
+    border-radius: calc(var(--radius-lg) + 5px);
+    padding: 0;
+    isolation: isolate;
+    transition: padding 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nb-banner-frame:not(.nb-bb-none) {
+    padding: 5px;
+    background: linear-gradient(135deg, var(--bb-c1, #38BDF8), var(--bb-c2, #A78BFA), var(--bb-c3, #E0F2FE));
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.22),
+        0 0 22px color-mix(in srgb, var(--bb-c2, #38BDF8) 46%, transparent),
+        0 14px 36px -14px rgba(0, 0, 0, 0.55);
+}
+
+.nb-banner-frame:not(.nb-bb-none) .profile-banner {
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+}
+
+/* Glowing Aura Outer Pulse */
+.nb-bb-glow {
+    position: absolute;
+    inset: -3px;
+    border-radius: calc(var(--radius-lg) + 8px);
+    background: conic-gradient(
+        from var(--nb-bb-angle),
+        var(--bb-c1, #38BDF8),
+        var(--bb-c2, #A78BFA),
+        var(--bb-c3, #FDE68A),
+        var(--bb-c2, #A78BFA),
+        var(--bb-c1, #38BDF8)
+    );
+    filter: blur(11px);
+    opacity: 0.62;
+    z-index: -1;
+    pointer-events: none;
+    animation: nbBbRotate 4.8s linear infinite, nbBbPulse 2.8s ease-in-out infinite alternate;
+}
+
+/* Crisp Animated Rotating Rim */
+.nb-bb-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(var(--radius-lg) + 5px);
+    padding: 4px;
+    background: conic-gradient(
+        from var(--nb-bb-angle),
+        var(--bb-c1, #38BDF8),
+        var(--bb-c3, #FFFFFF),
+        var(--bb-c2, #A78BFA),
+        var(--bb-c1, #38BDF8),
+        var(--bb-c3, #FFFFFF)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 4;
+    animation: nbBbRotate 4.2s linear infinite;
+}
+
+/* Subtle diagonal sheen sweep across edge */
+.nb-banner-frame:not(.nb-bb-none)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: calc(var(--radius-lg) + 5px);
+    background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.42) 50%, transparent 80%);
+    background-size: 260% 260%;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.55;
+    animation: nbBbSheen 4.4s ease-in-out infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding: 5px;
+}
+
+/* Top-center Character Crest Matching Avatar Border SVG */
+.nb-bb-crest {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 42px;
+    z-index: 7;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--bb-c2, #38BDF8) 70%, transparent));
+    animation: nbBbCrestBob 2.9s ease-in-out infinite;
+}
+.nb-bb-crimson_phoenix .nb-bb-crest { width: 118px; top: -28px; animation-duration: 2.1s; }
+.nb-bb-crest svg { width: 100%; height: 100%; display: block; }
+
+/* Discord-style Floating Corner Emblems */
+.nb-bb-corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    z-index: 6;
+    pointer-events: none;
+    filter: drop-shadow(0 0 8px var(--bb-c2, #38BDF8));
+    animation: nbBbFloatCorner 3.2s ease-in-out infinite;
+}
+.nb-bb-corner svg { width: 100%; height: 100%; display: block; }
+.nb-bb-tl { top: -10px; left: -10px; animation-delay: 0s; }
+.nb-bb-tr { top: -10px; right: -10px; animation-delay: 0.8s; transform: scaleX(-1); }
+.nb-bb-bl { bottom: -10px; left: -10px; animation-delay: 1.4s; transform: scaleY(-1); }
+.nb-bb-br { bottom: -10px; right: -10px; animation-delay: 2.1s; transform: scale(-1, -1); }
+
+/* Floating Particles Around Outer Perimeter */
+.nb-bb-particles {
+    position: absolute;
+    inset: -6px;
+    pointer-events: none;
+    z-index: 5;
+    overflow: visible;
+}
+.nb-bb-particles i {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bb-c3, #FFFFFF);
+    box-shadow: 0 0 10px var(--bb-c2, #38BDF8), 0 0 4px #fff;
+    opacity: 0;
+    animation: nbBbSparkle 2.8s ease-in-out infinite;
+}
+.nb-bb-particles .p1 { top: -3px; left: 18%; animation-delay: 0.1s; }
+.nb-bb-particles .p2 { top: -4px; left: 52%; width: 5px; height: 5px; animation-delay: 0.9s; }
+.nb-bb-particles .p3 { top: -3px; right: 20%; animation-delay: 1.6s; }
+.nb-bb-particles .p4 { bottom: -3px; left: 26%; width: 6px; height: 6px; animation-delay: 1.2s; }
+.nb-bb-particles .p5 { bottom: -4px; right: 32%; animation-delay: 0.4s; }
+.nb-bb-particles .p6 { top: 44%; right: -4px; width: 6px; height: 6px; animation-delay: 2.0s; }
+
+/* Theme Speed / Personality Tweaks */
+.nb-bb-crimson_phoenix .nb-bb-ring,
+.nb-bb-crimson_phoenix .nb-bb-glow,
+.nb-bb-magma_ember .nb-bb-ring,
+.nb-bb-thunder_bolt .nb-bb-ring { animation-duration: 2.3s; }
+.nb-bb-astral_steel .nb-bb-ring,
+.nb-bb-cyber_pulse .nb-bb-ring,
+.nb-bb-neon_synth .nb-bb-ring { animation-duration: 2.9s; }
+.nb-bb-holo_prism .nb-bb-ring,
+.nb-bb-celestial_gold .nb-bb-ring { animation-duration: 3.3s; }
+.nb-bb-chibi_wizard .nb-bb-particles i,
+.nb-bb-galaxy_nebula .nb-bb-particles i,
+.nb-bb-emerald_matrix .nb-bb-particles i { width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg); }
+.nb-bb-frost_spark .nb-bb-particles i,
+.nb-bb-ice_prism .nb-bb-particles i,
+.nb-bb-holo_prism .nb-bb-particles i { border-radius: 1px; }
+.nb-bb-capybara_chill .nb-bb-ring,
+.nb-bb-sage_breeze .nb-bb-ring,
+.nb-bb-aurora_drift .nb-bb-ring { animation-duration: 6.2s; }
+.nb-bb-rose_dawn .nb-bb-corner svg,
+.nb-bb-periwinkle_bloom .nb-bb-corner svg,
+.nb-bb-sakura_storm .nb-bb-corner svg { animation: nbBbSpinSlow 9s linear infinite; }
+.nb-bb-thunder_bolt .nb-bb-glow { animation: nbBbFlash 1.7s steps(2, end) infinite; }
+@keyframes nbBbFlash {
+    0%, 40%, 100% { opacity: 0.46; }
+    18%, 22% { opacity: 0.92; }
+    64% { opacity: 0.78; }
+}
+
+/* Compact Preview Card Inside Modal */
+.nb-bb-preview-box {
+    position: relative;
+    width: 100%;
+    height: 62px;
+    border-radius: 12px;
+    padding: 4px;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.nb-bb-preview-box .nb-bb-ring { border-radius: 12px; padding: 3px; }
+.nb-bb-preview-box .nb-bb-glow { border-radius: 14px; filter: blur(6px); opacity: 0.52; inset: -1px; }
+.nb-bb-preview-box .nb-bb-crest { width: 54px; height: 24px; top: -15px; }
+.nb-bb-preview-box.nb-bb-crimson_phoenix .nb-bb-crest { width: 64px; top: -16px; }
+.nb-bb-preview-box .nb-bb-corner { width: 18px; height: 18px; }
+.nb-bb-preview-box .nb-bb-tl { top: -6px; left: -6px; }
+.nb-bb-preview-box .nb-bb-tr { top: -6px; right: -6px; }
+.nb-bb-preview-box .nb-bb-bl { bottom: -6px; left: -6px; }
+.nb-bb-preview-box .nb-bb-br { bottom: -6px; right: -6px; }
+.nb-bb-preview-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 9px;
+    background: linear-gradient(125deg, #0f172a, color-mix(in srgb, var(--bb-c1, #334155) 45%, #0f172a) 60%, color-mix(in srgb, var(--bb-c2, #1e293b) 35%, #0f172a));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.88);
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+.nb-bb-preview-box.nb-bb-none {
+    padding: 0;
+    background: transparent;
+    border: 1.5px dashed var(--border-color);
+    box-shadow: none;
+}
+
+.nb-bb-preview-mini {
+    width: 68px;
+    height: 36px;
+    border-radius: 8px;
+    padding: 3px;
+}
+.nb-bb-preview-mini .nb-bb-corner { display: none; }
+.nb-bb-preview-mini .nb-bb-particles { display: none; }
+.nb-bb-preview-mini .nb-bb-preview-inner { border-radius: 6px; font-size: 0.58rem; }
+
+@keyframes nbBbRotate {
+    to { --nb-bb-angle: 360deg; }
+}
+@keyframes nbBbPulse {
+    from { opacity: 0.44; transform: scale(0.996); }
+    to   { opacity: 0.76; transform: scale(1.006); }
+}
+@keyframes nbBbSheen {
+    0%   { background-position: 180% 0%; }
+    50%  { background-position: -60% 100%; }
+    100% { background-position: 180% 0%; }
+}
+@keyframes nbBbFloatCorner {
+    0%, 100% { translate: 0 0; opacity: 0.92; }
+    50%      { translate: 0 -3px; opacity: 1; }
+}
+@keyframes nbBbCrestBob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(-3px); }
+}
+@keyframes nbBbSpinSlow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+@keyframes nbBbSparkle {
+    0%, 100% { opacity: 0; transform: scale(0.5) translateY(0); }
+    45%      { opacity: 0.95; transform: scale(1.15) translateY(-5px); }
+    75%      { opacity: 0.35; transform: scale(0.8) translateY(-9px); }
+}
+
+/* Fallback bagi browser lama tanpa dukungan @property */
+@supports not (background: conic-gradient(from 0deg, red, blue)) {
+    .nb-banner-frame:not(.nb-bb-none) {
+        background-size: 250% 250%;
+        animation: nbBbSheen 4s linear infinite;
+    }
+}

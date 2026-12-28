@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KULIAH.LOG</string>
+    <string name="title_activity_main">KULIAH.LOG</string>
+    <string name="package_name">org.kuliahlog.app</string>
+    <string name="custom_url_scheme">org.kuliahlog.app</string>
+</resources>

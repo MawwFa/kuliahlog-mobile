@@ -1,0 +1,209 @@
+/* ==========================================================================
+   KULIAH.LOG — Page Styles & Auth Screens
+   ========================================================================== */
+
+.auth-wrapper {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5) var(--space-4);
+    position: relative;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 440px;
+    box-shadow: var(--shadow-lg), var(--glow-accent);
+}
+
+.auth-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.auth-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: var(--space-4);
+}
+
+.auth-footer-note {
+    margin-top: var(--space-4);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.page-header h1 {
+    font-size: clamp(1.38rem, 2.3vw, 1.85rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.page-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.tab-switch {
+    display: inline-flex;
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: 3px 3px 0 var(--shadow-card-color);
+    background-color: var(--bg-surface);
+    overflow: hidden;
+}
+
+.tab-btn {
+    min-height: 42px;
+    padding: var(--space-2) var(--space-4);
+    font-weight: 700;
+    font-family: inherit;
+    font-size: 0.9rem;
+    border: none;
+    background-color: transparent;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tab-btn:hover:not(.active) {
+    background-color: var(--bg-muted);
+}
+
+.tab-btn.active {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+.streak-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border: var(--border-width-thick) solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--space-5);
+}
+
+.streak-banner.lit {
+    background-color: var(--status-success);
+    color: var(--text-on-status);
+}
+
+.streak-banner.unlit {
+    background-color: var(--status-warning);
+    color: var(--text-on-status);
+}
+
+.checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-height: 50px;
+    padding: var(--space-3);
+    border: var(--border-width) solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface-2);
+    margin-bottom: var(--space-2);
+    transition: border-color var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.checklist-item:hover {
+    border-color: var(--border-color);
+    background-color: var(--bg-surface);
+    transform: translateY(-1px);
+}
+
+.checklist-item.done {
+    opacity: 0.65;
+    text-decoration: line-through;
+}
+
+.checklist-item input[type="checkbox"] {
+    width: 21px;
+    height: 21px;
+    min-width: 21px;
+    margin-top: 2px;
+    accent-color: var(--accent-primary);
+    cursor: pointer;
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.jadwal-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.jadwal-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    background-color: var(--bg-surface);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: 3px 3px 0 var(--shadow-card-color);
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.88rem;
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.jadwal-chip:hover {
+    transform: translateY(-1px);
+}
+
+.empty-state {
+    padding: var(--space-5) var(--space-4);
+    text-align: center;
+    border: var(--border-width) dashed var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface-2);
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}

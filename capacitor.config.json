@@ -1,0 +1,15 @@
+{
+  "appId": "org.kuliahlog.app",
+  "appName": "KULIAH.LOG",
+  "webDir": "www",
+  "backgroundColor": "#0B0C10",
+  "server": {
+    "url": "https://kuliah-log.duckdns.org",
+    "cleartext": false
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+*.jks
+*.keystore
+*.p12
+*.b64
+*.log
+.DS_Store
+Thumbs.db
