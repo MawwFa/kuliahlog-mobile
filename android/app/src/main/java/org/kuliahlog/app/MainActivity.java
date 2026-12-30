@@ -27,6 +27,7 @@ public class MainActivity extends BridgeActivity {
 
             View decorView = window.getDecorView();
             decorView.setBackgroundColor(bgColor);
+            decorView.setPadding(0, 0, 0, 0);
 
             WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, decorView);
             if (controller != null) {
@@ -38,15 +39,26 @@ public class MainActivity extends BridgeActivity {
         View contentRoot = findViewById(android.R.id.content);
         if (contentRoot != null) {
             contentRoot.setBackgroundColor(bgColor);
+            // Single source of truth for insets (SystemBars plugin insetsHandling is disabled in capacitor.config.json
+            // to prevent double IME bottom padding between decorView and android.R.id.content).
             ViewCompat.setOnApplyWindowInsetsListener(contentRoot, (v, windowInsets) -> {
-                Insets bars = windowInsets.getInsets(
+                Insets sysBars = windowInsets.getInsets(
                     WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout()
-                    | WindowInsetsCompat.Type.ime()
                 );
-                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-                // Consume insets so WebView does not apply duplicate env(safe-area-inset-top)
-                return WindowInsetsCompat.CONSUMED;
+                Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
+                boolean imeVisible = windowInsets.isVisible(WindowInsetsCompat.Type.ime());
+                int bottom = imeVisible ? Math.max(sysBars.bottom, ime.bottom) : sysBars.bottom;
+
+                v.setPadding(sysBars.left, sysBars.top, sysBars.right, bottom);
+
+                // Zero out handled insets instead of returning CONSUMED so Chromium/WebView
+                // neither double-pads env(safe-area-inset-*) nor shrinks its visual viewport a second time.
+                return new WindowInsetsCompat.Builder(windowInsets)
+                    .setInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout(), Insets.NONE)
+                    .setInsets(WindowInsetsCompat.Type.ime(), Insets.NONE)
+                    .setVisible(WindowInsetsCompat.Type.ime(), false)
+                    .build();
             });
             ViewCompat.requestApplyInsets(contentRoot);
         }
